@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Shop – Markitdown{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom:1.5rem">Products</h1>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem">
+  {% for product in products %}
+  <div style="background:#fff;border-radius:10px;padding:1.5rem;box-shadow:0 1px 4px rgba(0,0,0,.08)">
+    <h2 style="font-size:1.1rem;margin-bottom:.5rem">{{ product.name }}</h2>
+    <p style="color:#666;font-size:.9rem;margin-bottom:1rem">{{ product.description }}</p>
+    <p style="font-size:1.3rem;font-weight:700;color:#7c3aed;margin-bottom:1rem">${{ "%.2f"|format(product.price) }}</p>
+    <form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+      <button type="submit" class="btn btn-primary">Add to Cart</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

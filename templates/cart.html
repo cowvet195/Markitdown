@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Cart – Markitdown{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom:1.5rem">Your Cart</h1>
+{% if items %}
+<table style="width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)">
+  <thead>
+    <tr style="background:#1a1a2e;color:#fff">
+      <th style="padding:.75rem 1rem;text-align:left">Product</th>
+      <th style="padding:.75rem 1rem;text-align:right">Price</th>
+      <th style="padding:.75rem 1rem;text-align:right">Qty</th>
+      <th style="padding:.75rem 1rem;text-align:right">Subtotal</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr style="border-bottom:1px solid #e5e7eb">
+      <td style="padding:.75rem 1rem">{{ item.name }}</td>
+      <td style="padding:.75rem 1rem;text-align:right">${{ "%.2f"|format(item.price) }}</td>
+      <td style="padding:.75rem 1rem;text-align:right">{{ item.qty }}</td>
+      <td style="padding:.75rem 1rem;text-align:right">${{ "%.2f"|format(item.subtotal) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="3" style="padding:.75rem 1rem;text-align:right;font-weight:600">Total</td>
+      <td style="padding:.75rem 1rem;text-align:right;font-weight:700;color:#7c3aed">${{ "%.2f"|format(total) }}</td>
+    </tr>
+  </tfoot>
+</table>
+<div style="margin-top:1.25rem;display:flex;gap:.75rem">
+  <a href="{{ url_for('index') }}" class="btn btn-secondary">Continue Shopping</a>
+  <a href="{{ url_for('checkout') }}" class="btn btn-primary">Proceed to Checkout</a>
+</div>
+{% else %}
+<p>Your cart is empty. <a href="{{ url_for('index') }}">Browse products</a>.</p>
+{% endif %}
+{% endblock %}

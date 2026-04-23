@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Checkout – Markitdown{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom:1.5rem">Checkout</h1>
+
+<div style="display:grid;grid-template-columns:1fr 340px;gap:1.5rem;align-items:start">
+
+  <!-- Checkout form -->
+  <form method="POST" action="{{ url_for('checkout') }}"
+        style="background:#fff;border-radius:10px;padding:1.75rem;box-shadow:0 1px 4px rgba(0,0,0,.08)">
+
+    <h2 style="font-size:1rem;margin-bottom:1.25rem;color:#374151">Shipping Information</h2>
+
+    <div style="margin-bottom:1rem">
+      <label style="display:block;font-size:.875rem;font-weight:600;margin-bottom:.35rem">Full Name</label>
+      <input type="text" name="name" required
+             value="{{ request.form.get('name', '') }}"
+             style="width:100%;padding:.6rem .8rem;border:1px solid #d1d5db;border-radius:6px;font-size:.95rem" />
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <label style="display:block;font-size:.875rem;font-weight:600;margin-bottom:.35rem">Email Address</label>
+      <input type="email" name="email" required
+             value="{{ request.form.get('email', '') }}"
+             style="width:100%;padding:.6rem .8rem;border:1px solid #d1d5db;border-radius:6px;font-size:.95rem" />
+    </div>
+
+    <div style="margin-bottom:1.5rem">
+      <label style="display:block;font-size:.875rem;font-weight:600;margin-bottom:.35rem">Shipping Address</label>
+      <textarea name="address" rows="3" required
+                style="width:100%;padding:.6rem .8rem;border:1px solid #d1d5db;border-radius:6px;font-size:.95rem;resize:vertical">{{ request.form.get('address', '') }}</textarea>
+    </div>
+
+    <h2 style="font-size:1rem;margin-bottom:1.25rem;color:#374151">Payment Details</h2>
+
+    <div style="margin-bottom:1rem">
+      <label style="display:block;font-size:.875rem;font-weight:600;margin-bottom:.35rem">Card Number</label>
+      <input type="text" name="card_number" placeholder="1234 5678 9012 3456" maxlength="19"
+             value="{{ request.form.get('card_number', '') }}"
+             style="width:100%;padding:.6rem .8rem;border:1px solid #d1d5db;border-radius:6px;font-size:.95rem" />
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem">
+      <div>
+        <label style="display:block;font-size:.875rem;font-weight:600;margin-bottom:.35rem">Expiry (MM/YY)</label>
+        <input type="text" name="expiry" placeholder="08/28" maxlength="5"
+               value="{{ request.form.get('expiry', '') }}"
+               style="width:100%;padding:.6rem .8rem;border:1px solid #d1d5db;border-radius:6px;font-size:.95rem" />
+      </div>
+      <div>
+        <label style="display:block;font-size:.875rem;font-weight:600;margin-bottom:.35rem">CVV</label>
+        <input type="text" name="cvv" placeholder="123" maxlength="4"
+               value="{{ request.form.get('cvv', '') }}"
+               style="width:100%;padding:.6rem .8rem;border:1px solid #d1d5db;border-radius:6px;font-size:.95rem" />
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-success" style="width:100%;font-size:1rem;padding:.75rem">
+      Place Order – ${{ "%.2f"|format(total) }}
+    </button>
+  </form>
+
+  <!-- Order summary -->
+  <div style="background:#fff;border-radius:10px;padding:1.5rem;box-shadow:0 1px 4px rgba(0,0,0,.08)">
+    <h2 style="font-size:1rem;margin-bottom:1rem;color:#374151">Order Summary</h2>
+    {% for item in items %}
+    <div style="display:flex;justify-content:space-between;margin-bottom:.6rem;font-size:.9rem">
+      <span>{{ item.name }} × {{ item.qty }}</span>
+      <span>${{ "%.2f"|format(item.subtotal) }}</span>
+    </div>
+    {% endfor %}
+    <hr style="margin:.75rem 0;border:none;border-top:1px solid #e5e7eb" />
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.05rem">
+      <span>Total</span>
+      <span style="color:#7c3aed">${{ "%.2f"|format(total) }}</span>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed – Markitdown{% endblock %}
+
+{% block content %}
+<div style="background:#fff;border-radius:10px;padding:2.5rem;box-shadow:0 1px 4px rgba(0,0,0,.08);text-align:center;max-width:600px;margin:0 auto">
+  <div style="font-size:3rem;margin-bottom:1rem">&#10003;</div>
+  <h1 style="color:#059669;margin-bottom:.5rem">Order Confirmed!</h1>
+  <p style="color:#6b7280;margin-bottom:2rem">Thank you, {{ order.name }}. A confirmation will be sent to {{ order.email }}.</p>
+
+  <div style="text-align:left;background:#f9fafb;border-radius:8px;padding:1.25rem;margin-bottom:1.5rem">
+    <h2 style="font-size:.95rem;margin-bottom:.75rem;color:#374151">Order Details</h2>
+    {% for item in order.items %}
+    <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;font-size:.9rem">
+      <span>{{ item.name }} × {{ item.qty }}</span>
+      <span>${{ "%.2f"|format(item.subtotal) }}</span>
+    </div>
+    {% endfor %}
+    <hr style="margin:.75rem 0;border:none;border-top:1px solid #e5e7eb" />
+    <div style="display:flex;justify-content:space-between;font-weight:700">
+      <span>Total Charged</span>
+      <span style="color:#7c3aed">${{ "%.2f"|format(order.total) }}</span>
+    </div>
+  </div>
+
+  <div style="text-align:left;font-size:.9rem;color:#6b7280;margin-bottom:1.5rem">
+    <strong style="color:#374151">Shipping to:</strong><br>{{ order.address }}
+  </div>
+
+  <a href="{{ url_for('index') }}" class="btn btn-primary">Continue Shopping</a>
+</div>
+{% endblock %}
